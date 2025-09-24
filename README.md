@@ -123,7 +123,7 @@ SUPABASE_KEY=your_anon_key_here
  
 ### 5.Run the Application
 
-## Stremlit Frontend
+## Streamlit Frontend
 streamlit run frontend/app.py
 
 The app will open in your browser at `http://localhost:8000`
@@ -177,4 +177,4 @@ _**Smart Analytics & Visualization**:Display skill gaps, match percentages, and 
 
 If you encounter any issues or have questions:
 Email id:pradyuthigovardana09@gmail.com
-Mobile NO:9951010000
+Mobile No:XXXXXXXXXX

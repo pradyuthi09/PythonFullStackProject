@@ -70,19 +70,33 @@ pip install -r requirements.txt
 -Run this SQL command:
 
 ```sql
+##  1. users table (custom app info) 
+CREATE TABLE IF NOT EXISTS users (
+    id UUID PRIMARY KEY REFERENCES auth.users(id),  -- link to Supabase Auth
+    name TEXT NOT NULL,
+    role TEXT DEFAULT 'candidate',                  -- admin/candidate
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
 
-## 1. roles Table
-
+## 3.roles table 
 CREATE TABLE IF NOT EXISTS roles (
     id SERIAL PRIMARY KEY,
     role_name TEXT UNIQUE NOT NULL,
-    required_skills TEXT NOT NULL
+    required_skills TEXT NOT NULL,
+    job_description TEXT,
+    role_responsibilities TEXT
 );
 
-## 2. resumes Table
+## 4.skills table 
+CREATE TABLE IF NOT EXISTS skills (
+    id SERIAL PRIMARY KEY,
+    skill TEXT UNIQUE NOT NULL
+);
 
+## 5.  resumes table 
 CREATE TABLE IF NOT EXISTS resumes (
     id SERIAL PRIMARY KEY,
+    user_id UUID REFERENCES users(id),             -- link to custom users table
     filename TEXT NOT NULL,
     filepath TEXT NOT NULL,
     found_skills TEXT,
@@ -92,16 +106,7 @@ CREATE TABLE IF NOT EXISTS resumes (
     uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-## 3. Optional skills Table
-
-CREATE TABLE IF NOT EXISTS skills (
-    id SERIAL PRIMARY KEY,
-    skill TEXT UNIQUE NOT NULL
-);
-
-
-## 4. Optional job_suggestions Table
-
+## 6.job_suggestions --------------------
 CREATE TABLE IF NOT EXISTS job_suggestions (
     id SERIAL PRIMARY KEY,
     resume_id INTEGER REFERENCES resumes(id),
@@ -109,6 +114,16 @@ CREATE TABLE IF NOT EXISTS job_suggestions (
     match_percentage NUMERIC,
     suggested_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+## 7.audit_logs
+CREATE TABLE IF NOT EXISTS audit_logs (
+    id SERIAL PRIMARY KEY,
+    user_id UUID REFERENCES users(id),
+    action TEXT,
+    details TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
 
 ```
 3. **Get Your Credentials:
